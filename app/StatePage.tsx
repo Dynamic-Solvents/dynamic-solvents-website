@@ -40,7 +40,7 @@ export function StatePage({ code, eyebrow, title, children, photo, caption, quic
       <li key={item.href}><Link href={item.href}><b>{item.title}</b><span>{item.body}</span><i>{item.cta} →</i></Link></li>)}</ul></nav>}
     <footer className="sp-foot">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/dynamic-solvents-logo.png" alt="Dynamic Solvents" width={424} height={299} />
+      <img src="/dynamic-solvents-logo.webp" alt="Dynamic Solvents" width={424} height={299} loading="lazy" decoding="async" />
       <span>© 2026 Dynamic Solvents (Pty) Ltd · Cape Town, South Africa</span>
       <nav aria-label="Legal"><Link href="/legal/privacy">Privacy</Link>·<Link href="/legal/terms">Terms</Link>·
         <Link href="/legal/popia">POPIA</Link>·<Link href="/legal/accessibility">Accessibility</Link></nav>

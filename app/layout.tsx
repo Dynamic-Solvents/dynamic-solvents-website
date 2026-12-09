@@ -16,7 +16,7 @@ const description = "Containerised, bulk, reefer, bonded and regulated cargo log
 export const metadata: Metadata = {
   title: { default: "Dynamic Solvents | Southern Africa Logistics", template: "%s | Dynamic Solvents" },
   description,
-  icons: { icon: "/dynamic-solvents-logo.png", shortcut: "/dynamic-solvents-logo.png" },
+  icons: { icon: "/dynamic-solvents-icon.png", shortcut: "/dynamic-solvents-icon.png" },
   openGraph: { title: "Dynamic Solvents | Southern Africa Logistics", description, images: [{ url: "/media/social-sharing.png", width: 1200, height: 630 }], type: "website" },
   twitter: { card: "summary_large_image", title: "Dynamic Solvents | Southern Africa Logistics", description, images: ["/media/social-sharing.png"] },
 };

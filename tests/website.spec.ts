@@ -87,3 +87,16 @@ test("Services hero: phones get only the phone crop, desktop only the desktop cr
   expect(heroRequests).toHaveLength(1);
   info.annotations.push({ type: "selected", description: selected });
 });
+
+test("first load stays light: small logo and favicon, inline hero preview, no next/image script", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", request => requests.push(new URL(request.url()).pathname));
+  await page.goto("/services");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator(".site-header .brand img")).toHaveAttribute("src", "/dynamic-solvents-logo.webp");
+  expect(requests).not.toContain("/dynamic-solvents-logo.png");
+  expect(requests.filter(name => /\/assets\/image-[^/]+\.js$/.test(name))).toEqual([]);
+  // The hero paints a blurred inline preview while its file downloads.
+  const preview = await page.locator(".td-hero-photo .td-picture").evaluate(element => getComputedStyle(element).backgroundImage);
+  expect(preview).toMatch(/^url\("data:image\/webp;base64,/);
+});
