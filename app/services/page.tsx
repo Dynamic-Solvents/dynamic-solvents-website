@@ -9,6 +9,10 @@ import { ArrowRight, Check, FinalCta, PageHero, SiteFooter, SiteHeader, services
 
 const photos = [media["SVC-01"], media["SVC-02"], media["SVC-03"], media["SVC-04"], media["SVC-05"], media["SVC-06"]] as const;
 
+// Phones: the hero slot is 560px tall and the 1.08:1 crop covers it, so it renders about
+// 605px wide whatever the phone's width (it starts 4% larger while it settles).
+const PHONE_HERO_SIZES = "630px";
+
 export default function ServicesPage() {
   const list = useRef<HTMLDivElement>(null);
 
@@ -30,7 +34,8 @@ export default function ServicesPage() {
     return () => observer.disconnect();
   }, []);
 
-  return <PageTemplate><SiteHeader /><main><PageHero asset={{ path: "/media/hero-regional-road", width: 1672, height: 941, alt: "Illustrative elevated view of regional road freight" }} eyebrow="Logistics services" title="The right controls for every cargo movement." body="From port containers and bulk loads to reefers and regulated goods, we assess the route and handling requirements before dispatch." />
+  return <PageTemplate><SiteHeader /><main><PageHero asset={{ path: "/media/hero-regional-road", width: 1672, height: 941, alt: "Illustrative elevated view of regional road freight" }}
+    mobile={{ path: "/media/hero-regional-road-phone", width: 1016, height: 941, alt: "" }} mobileSizes={PHONE_HERO_SIZES} eyebrow="Logistics services" title="The right controls for every cargo movement." body="From port containers and bulk loads to reefers and regulated goods, we assess the route and handling requirements before dispatch." />
     <section className="ip-svc-layout">
       <div className="ip-svc-list" ref={list}>{services.map(({ title, body, id }, index) => <article id={id} key={id} className="ip-svc" data-tone={["white", "blue", "navy"][index % 3]} data-flip={index % 2 === 1}>
         <div className="ip-svc-photo"><Picture asset={photos[index]} sizes="(max-width: 600px) 100vw, 50vw" /></div>

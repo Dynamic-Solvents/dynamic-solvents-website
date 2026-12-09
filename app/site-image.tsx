@@ -1,11 +1,6 @@
-import NextImage from "next/image";
-import type { ComponentProps } from "react";
+import type { CSSProperties } from "react";
 import { imageVariants } from "./image-variants";
-
-/** Direct local asset delivery until the hosting image pipeline is configured. */
-export default function SiteImage(props: ComponentProps<typeof NextImage>) {
-  return <NextImage {...props} unoptimized />;
-}
+import { imagePlaceholders } from "./image-placeholders";
 
 export type PictureAsset = {
   path: string;
@@ -31,7 +26,12 @@ function srcSet(image: PictureAsset, ext: "avif" | "webp") {
 export function Picture({ asset, mobile, hero = false, sizes = "100vw", mobileSizes = "100vw" }: {
   asset: PictureAsset; mobile?: PictureAsset; hero?: boolean; sizes?: string; mobileSizes?: string;
 }) {
-  return <picture className="td-picture">
+  // A tiny blurred preview painted behind the hero while the real file downloads, so the slot
+  // is never a blank block. Phones get the preview of their own crop (see .td-picture[data-preview]).
+  const preview = hero ? imagePlaceholders[asset.path] : undefined;
+  const mobilePreview = hero && mobile ? imagePlaceholders[mobile.path] : undefined;
+  const style = preview ? { "--preview": `url(${preview})`, ...(mobilePreview ? { "--preview-mobile": `url(${mobilePreview})` } : {}) } as CSSProperties : undefined;
+  return <picture className="td-picture" style={style} data-preview={preview ? "" : undefined}>
     {mobile && <>
       <source media="(max-width: 600px)" srcSet={srcSet(mobile, "avif")} sizes={mobileSizes} width={mobile.width} height={mobile.height} type="image/avif" />
       <source media="(max-width: 600px)" srcSet={srcSet(mobile, "webp")} sizes={mobileSizes} width={mobile.width} height={mobile.height} type="image/webp" />

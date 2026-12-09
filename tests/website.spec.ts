@@ -55,3 +55,48 @@ test("reduced motion leaves the FAQ readable", async ({page}) => {
   await expect(question).toBeVisible();
   await expect(question.locator("..")).toHaveCSS("opacity", "1");
 });
+
+test("Services hero: phones get only the phone crop, desktop only the desktop crop", async ({ page }, info) => {
+  const heroRequests: string[] = [];
+  page.on("request", request => {
+    const name = new URL(request.url()).pathname;
+    if (/\/media\/hero-regional-road(?:-phone)?(?:-\d+w)?\.(?:avif|webp)$/.test(name)) heroRequests.push(name);
+  });
+  await page.goto("/services");
+  const hero = page.locator(".td-hero-photo img");
+  await expect(hero).toHaveAttribute("fetchpriority", "high");
+  await expect(hero).toHaveAttribute("loading", "eager");
+  await expect.poll(() => hero.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+  const selected = new URL(await hero.evaluate((image: HTMLImageElement) => image.currentSrc)).pathname;
+  await page.waitForLoadState("networkidle");
+  if (info.project.name === "chromium-desktop") {
+    expect(selected).toMatch(/^\/media\/hero-regional-road(?:-\d+w)?\.(?:avif|webp)$/);
+    expect(heroRequests.filter(name => name.includes("-phone"))).toEqual([]);
+  } else {
+    // Mobile Chromium (Pixel 7) and iPhone WebKit: the phone crop, never the desktop file as well.
+    expect(selected).toMatch(/^\/media\/hero-regional-road-phone(?:-640w)?\.(?:avif|webp)$/);
+    expect(heroRequests.filter(name => !name.includes("-phone"))).toEqual([]);
+    // The crop still covers the whole slot, so nothing shifts or letterboxes.
+    const fit = await hero.evaluate((image: HTMLImageElement) => {
+      const slot = image.closest(".td-hero-photo")!.getBoundingClientRect();
+      return { cover: getComputedStyle(image).objectFit, ratio: image.naturalWidth / image.naturalHeight, slot: slot.width / slot.height };
+    });
+    expect(fit.cover).toBe("cover");
+    expect(fit.ratio).toBeGreaterThanOrEqual(fit.slot);
+  }
+  expect(heroRequests).toHaveLength(1);
+  info.annotations.push({ type: "selected", description: selected });
+});
+
+test("first load stays light: small logo and favicon, inline hero preview, no next/image script", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", request => requests.push(new URL(request.url()).pathname));
+  await page.goto("/services");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator(".site-header .brand img")).toHaveAttribute("src", "/dynamic-solvents-logo.webp");
+  expect(requests).not.toContain("/dynamic-solvents-logo.png");
+  expect(requests.filter(name => /\/assets\/image-[^/]+\.js$/.test(name))).toEqual([]);
+  // The hero paints a blurred inline preview while its file downloads.
+  const preview = await page.locator(".td-hero-photo .td-picture").evaluate(element => getComputedStyle(element).backgroundImage);
+  expect(preview).toMatch(/^url\("data:image\/webp;base64,/);
+});

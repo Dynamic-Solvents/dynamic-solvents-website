@@ -1,0 +1,645 @@
+{
+  "mobile /": {
+    "lcp": 1636,
+    "lcpEl": "v2/HOME-02-9x16-800w.avif",
+    "cls": 0.0008,
+    "imageKBBeforeScroll": 248,
+    "imageKBAfterScroll": 374,
+    "mediaKB": 0,
+    "mp4Requests": [],
+    "imagesBeforeScroll": [
+      "/dynamic-solvents-logo.webp",
+      "image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACQBQCdASoYACsAPtFWokyoJKMiOrM4AQAaCWNn+IAEmQI1X5lFmuhEcdfNuQzFgL/mge/uAAD+7TY/5MN/UXVBPWvP2GJNhhL/q8GeTjuBKsnJQujRqolTamyOGrpYzMTkAvQzAE6x+jGxO401C+tuzQgqLj+Bl4CwYqt4NGso3EBsdJIVXoICGBNhNkwTSKLAd/EiagGuUoCwtNh8YU+PHUgt7lPgpYtLuQjtX1EmHCQEc7hIKhWAAAA=",
+      "vessel-overhead-480w.avif",
+      "v2/HOME-02-9x16-800w.avif",
+      "story-truck-branded-v3-480w.avif",
+      "v2/SVC-01-3x2-800w.avif",
+      "v2/HOME-04-4x5-800w.avif",
+      "v2/SVC-03-3x2-800w.avif",
+      "v2/SVC-04-3x2-800w.avif",
+      "v2/SVC-02-3x2-800w.avif"
+    ],
+    "selected": [
+      {
+        "file": "v2/HOME-02-9x16-800w.avif",
+        "natural": 412,
+        "needed": 721
+      },
+      {
+        "file": "(not loaded)",
+        "natural": 0,
+        "needed": 0
+      },
+      {
+        "file": "v2/HOME-04-4x5-800w.avif",
+        "natural": 412,
+        "needed": 720
+      },
+      {
+        "file": "vessel-overhead-480w.avif",
+        "natural": 156,
+        "needed": 275
+      },
+      {
+        "file": "story-truck-branded-v3-480w.avif",
+        "natural": 156,
+        "needed": 275
+      },
+      {
+        "file": "v2/SVC-01-3x2-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "v2/SVC-03-3x2-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "v2/SVC-02-3x2-800w.avif",
+        "natural": 412,
+        "needed": 623
+      },
+      {
+        "file": "v2/SVC-04-3x2-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "v2/HOME-05-4x5-480w.avif",
+        "natural": 200,
+        "needed": 315
+      },
+      {
+        "file": "v2/HOME-06-3x2-480w.avif",
+        "natural": 200,
+        "needed": 315
+      },
+      {
+        "file": "v2/HOME-07-4x5-480w.avif",
+        "natural": 200,
+        "needed": 315
+      },
+      {
+        "file": "(not loaded)",
+        "natural": 0,
+        "needed": 315
+      },
+      {
+        "file": "(not loaded)",
+        "natural": 0,
+        "needed": 315
+      },
+      {
+        "file": "(not loaded)",
+        "natural": 0,
+        "needed": 315
+      },
+      {
+        "file": "(not loaded)",
+        "natural": 0,
+        "needed": 315
+      },
+      {
+        "file": "(not loaded)",
+        "natural": 0,
+        "needed": 315
+      },
+      {
+        "file": "road-freight-start-800w.avif",
+        "natural": 370,
+        "needed": 602
+      },
+      {
+        "file": "human-handover-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "compliance-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "cape-town-800w.avif",
+        "natural": 412,
+        "needed": 686
+      }
+    ],
+    "fastScroll": {
+      "photos": 20,
+      "medianMs": 518,
+      "p90Ms": 99999,
+      "over500ms": 10,
+      "neverShown": 5,
+      "detail": [
+        {
+          "file": "v2/HOME-02-9x16-800w.avif",
+          "delay": 626
+        },
+        {
+          "file": "v2/HOME-04-4x5-800w.avif",
+          "delay": 1392
+        },
+        {
+          "file": "vessel-overhead-480w.avif",
+          "delay": 0
+        },
+        {
+          "file": "story-truck-branded-v3-480w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/SVC-01-3x2-800w.avif",
+          "delay": 184
+        },
+        {
+          "file": "v2/SVC-03-3x2-800w.avif",
+          "delay": 183
+        },
+        {
+          "file": "v2/SVC-02-3x2-800w.avif",
+          "delay": 50
+        },
+        {
+          "file": "v2/SVC-04-3x2-800w.avif",
+          "delay": 50
+        },
+        {
+          "file": "v2/HOME-05-4x5-480w.avif",
+          "delay": 518
+        },
+        {
+          "file": "v2/HOME-06-3x2-480w.avif",
+          "delay": 385
+        },
+        {
+          "file": "v2/HOME-07-4x5-480w.avif",
+          "delay": 466
+        },
+        {
+          "file": "v2/HOME-08-3x2.webp",
+          "delay": null
+        },
+        {
+          "file": "v2/HOME-09-4x5.webp",
+          "delay": null
+        },
+        {
+          "file": "v2/HOME-10-3x2.webp",
+          "delay": null
+        },
+        {
+          "file": "v2/HOME-11-4x5.webp",
+          "delay": null
+        },
+        {
+          "file": "v2/HOME-12-3x2.webp",
+          "delay": null
+        },
+        {
+          "file": "road-freight-start-800w.avif",
+          "delay": 567
+        },
+        {
+          "file": "human-handover-800w.avif",
+          "delay": 584
+        },
+        {
+          "file": "compliance-800w.avif",
+          "delay": 435
+        },
+        {
+          "file": "cape-town-800w.avif",
+          "delay": 381
+        }
+      ]
+    }
+  },
+  "mobile /services": {
+    "lcp": 2240,
+    "lcpEl": "media/hero-regional-road-phone.avif",
+    "cls": 0,
+    "imageKBBeforeScroll": 153,
+    "imageKBAfterScroll": 280,
+    "mediaKB": 0,
+    "mp4Requests": [],
+    "imagesBeforeScroll": [
+      "/dynamic-solvents-logo.webp",
+      "image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBQCdASoYABYAPtlYoEyoJSMiMAwBABsJYwCdM2QDTrcAh5sQ7SIfKC6FcLWPdyBY2AD+37g36/om7E+nkvPVIeN0JIW52V+y0fC5nfOMusKcsHJ49Tft8qOFEr26MqJrzMMgU+PQYSHmHPDcR8qKdHwOxswQcUJmSsbqAAA=",
+      "v2/SVC-01-3x2-800w.avif",
+      "v2/SVC-02-3x2-800w.avif",
+      "hero-regional-road-phone.avif",
+      "v2/SVC-03-3x2-800w.avif"
+    ],
+    "selected": [
+      {
+        "file": "hero-regional-road-phone.avif",
+        "natural": 630,
+        "needed": 721
+      },
+      {
+        "file": "v2/SVC-01-3x2-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "v2/SVC-02-3x2-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "v2/SVC-03-3x2-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "v2/SVC-04-3x2-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "v2/SVC-05-3x2-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "v2/SVC-06-3x2-800w.avif",
+        "natural": 412,
+        "needed": 686
+      },
+      {
+        "file": "regional-road-v1-first-800w.avif",
+        "natural": 412,
+        "needed": 686
+      }
+    ],
+    "fastScroll": {
+      "photos": 8,
+      "medianMs": 399,
+      "p90Ms": 1278,
+      "over500ms": 2,
+      "neverShown": 0,
+      "detail": [
+        {
+          "file": "hero-regional-road-phone.avif",
+          "delay": 1278
+        },
+        {
+          "file": "v2/SVC-01-3x2-800w.avif",
+          "delay": 913
+        },
+        {
+          "file": "v2/SVC-02-3x2-800w.avif",
+          "delay": 1
+        },
+        {
+          "file": "v2/SVC-03-3x2-800w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/SVC-04-3x2-800w.avif",
+          "delay": 234
+        },
+        {
+          "file": "v2/SVC-05-3x2-800w.avif",
+          "delay": 500
+        },
+        {
+          "file": "v2/SVC-06-3x2-800w.avif",
+          "delay": 350
+        },
+        {
+          "file": "regional-road-v1-first-800w.avif",
+          "delay": 399
+        }
+      ]
+    }
+  },
+  "desktop /": {
+    "lcp": 620,
+    "lcpEl": "media/hero-regional-road-branded-v4.avif",
+    "cls": 0.0019,
+    "imageKBBeforeScroll": 473,
+    "imageKBAfterScroll": 563,
+    "mediaKB": 0,
+    "mp4Requests": [],
+    "imagesBeforeScroll": [
+      "image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBACdASoYAA4APt1qqU4opqQiMAgBEBuJYgCdMoAKRcrDNYQUUW76yYAA/vvBZbh6wu9AWXhys9uLGEltC1cak1KXq8B1ZHSjiEF3Xx5RnHVzVhN22HDeQVp7Iagap1yiwDu7nM3QJij2dWiDGKIXSEvETsAA",
+      "/dynamic-solvents-logo.webp",
+      "vessel-overhead-480w.avif",
+      "story-truck-branded-v3-480w.avif",
+      "v2/HOME-04-21x9-1600w.avif",
+      "hero-regional-road-branded-v4.avif",
+      "v2/SVC-01-3x2-800w.avif",
+      "v2/SVC-03-3x2-800w.avif",
+      "v2/HOME-06-3x2-480w.avif",
+      "v2/HOME-05-4x5-480w.avif",
+      "v2/SVC-04-3x2-800w.avif",
+      "v2/SVC-02-3x2-800w.avif",
+      "v2/HOME-08-3x2-480w.avif",
+      "v2/HOME-07-4x5-480w.avif",
+      "v2/HOME-10-3x2-480w.avif",
+      "v2/HOME-09-4x5-480w.avif",
+      "v2/HOME-11-4x5-480w.avif",
+      "road-freight-start-800w.avif"
+    ],
+    "selected": [
+      {
+        "file": "hero-regional-road-branded-v4.avif",
+        "natural": 1440,
+        "needed": 1440
+      },
+      {
+        "file": "(not loaded)",
+        "natural": 0,
+        "needed": 0
+      },
+      {
+        "file": "v2/HOME-04-21x9-1600w.avif",
+        "natural": 1440,
+        "needed": 1470
+      },
+      {
+        "file": "vessel-overhead-480w.avif",
+        "natural": 244,
+        "needed": 235
+      },
+      {
+        "file": "story-truck-branded-v3-480w.avif",
+        "natural": 244,
+        "needed": 235
+      },
+      {
+        "file": "v2/SVC-01-3x2-800w.avif",
+        "natural": 518,
+        "needed": 512
+      },
+      {
+        "file": "v2/SVC-03-3x2-800w.avif",
+        "natural": 518,
+        "needed": 427
+      },
+      {
+        "file": "v2/SVC-02-3x2-800w.avif",
+        "natural": 518,
+        "needed": 369
+      },
+      {
+        "file": "v2/SVC-04-3x2-800w.avif",
+        "natural": 720,
+        "needed": 871
+      },
+      {
+        "file": "v2/HOME-05-4x5-480w.avif",
+        "natural": 200,
+        "needed": 200
+      },
+      {
+        "file": "v2/HOME-06-3x2-480w.avif",
+        "natural": 200,
+        "needed": 200
+      },
+      {
+        "file": "v2/HOME-07-4x5-480w.avif",
+        "natural": 200,
+        "needed": 200
+      },
+      {
+        "file": "v2/HOME-08-3x2-480w.avif",
+        "natural": 200,
+        "needed": 200
+      },
+      {
+        "file": "v2/HOME-09-4x5-480w.avif",
+        "natural": 200,
+        "needed": 200
+      },
+      {
+        "file": "v2/HOME-10-3x2-480w.avif",
+        "natural": 200,
+        "needed": 200
+      },
+      {
+        "file": "v2/HOME-11-4x5-480w.avif",
+        "natural": 200,
+        "needed": 200
+      },
+      {
+        "file": "(not loaded)",
+        "natural": 0,
+        "needed": 200
+      },
+      {
+        "file": "road-freight-start-800w.avif",
+        "natural": 633,
+        "needed": 633
+      },
+      {
+        "file": "human-handover-800w.avif",
+        "natural": 691,
+        "needed": 692
+      },
+      {
+        "file": "compliance-800w.avif",
+        "natural": 691,
+        "needed": 692
+      },
+      {
+        "file": "cape-town.avif",
+        "natural": 1440,
+        "needed": 1400
+      }
+    ],
+    "fastScroll": {
+      "photos": 20,
+      "medianMs": 167,
+      "p90Ms": 370,
+      "over500ms": 1,
+      "neverShown": 1,
+      "detail": [
+        {
+          "file": "hero-regional-road-branded-v4.avif",
+          "delay": 370
+        },
+        {
+          "file": "v2/HOME-04-21x9-1600w.avif",
+          "delay": 270
+        },
+        {
+          "file": "vessel-overhead-480w.avif",
+          "delay": 102
+        },
+        {
+          "file": "story-truck-branded-v3-480w.avif",
+          "delay": 136
+        },
+        {
+          "file": "v2/SVC-01-3x2-800w.avif",
+          "delay": 183
+        },
+        {
+          "file": "v2/SVC-03-3x2-800w.avif",
+          "delay": 183
+        },
+        {
+          "file": "v2/SVC-02-3x2-800w.avif",
+          "delay": 183
+        },
+        {
+          "file": "v2/SVC-04-3x2-800w.avif",
+          "delay": 183
+        },
+        {
+          "file": "v2/HOME-05-4x5-480w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/HOME-06-3x2-480w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/HOME-07-4x5-480w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/HOME-08-3x2-480w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/HOME-09-4x5-480w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/HOME-10-3x2-480w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/HOME-11-4x5-480w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/HOME-12-3x2.webp",
+          "delay": null
+        },
+        {
+          "file": "road-freight-start-800w.avif",
+          "delay": 150
+        },
+        {
+          "file": "human-handover-800w.avif",
+          "delay": 167
+        },
+        {
+          "file": "compliance-800w.avif",
+          "delay": 167
+        },
+        {
+          "file": "cape-town.avif",
+          "delay": 167
+        }
+      ]
+    }
+  },
+  "desktop /services": {
+    "lcp": 596,
+    "lcpEl": "media/hero-regional-road.avif",
+    "cls": 0.0004,
+    "imageKBBeforeScroll": 244,
+    "imageKBAfterScroll": 420,
+    "mediaKB": 0,
+    "mp4Requests": [],
+    "imagesBeforeScroll": [
+      "/dynamic-solvents-logo.webp",
+      "image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoYAA4APt1cqUyopSQiMAgBEBuJQBOmUAFIuQ08eqi2IUanAAD+/UBOVZDVIXMsuOdUEOPefpUDpiinNFbGoHw4ntUo/x8dJM0i/AglYdF4qk/MAm4Cer8mXXyxOylbnDtAAAAA",
+      "v2/SVC-01-3x2-800w.avif",
+      "v2/SVC-02-3x2-800w.avif",
+      "v2/SVC-03-3x2-800w.avif",
+      "v2/SVC-04-3x2-800w.avif",
+      "hero-regional-road.avif"
+    ],
+    "selected": [
+      {
+        "file": "hero-regional-road.avif",
+        "natural": 1440,
+        "needed": 1440
+      },
+      {
+        "file": "v2/SVC-01-3x2-800w.avif",
+        "natural": 720,
+        "needed": 724
+      },
+      {
+        "file": "v2/SVC-02-3x2-800w.avif",
+        "natural": 720,
+        "needed": 659
+      },
+      {
+        "file": "v2/SVC-03-3x2-800w.avif",
+        "natural": 720,
+        "needed": 724
+      },
+      {
+        "file": "v2/SVC-04-3x2-800w.avif",
+        "natural": 720,
+        "needed": 659
+      },
+      {
+        "file": "v2/SVC-05-3x2-800w.avif",
+        "natural": 720,
+        "needed": 724
+      },
+      {
+        "file": "v2/SVC-06-3x2-800w.avif",
+        "natural": 720,
+        "needed": 659
+      },
+      {
+        "file": "regional-road-v1-first-1600w.avif",
+        "natural": 1440,
+        "needed": 1400
+      }
+    ],
+    "fastScroll": {
+      "photos": 8,
+      "medianMs": 0,
+      "p90Ms": 341,
+      "over500ms": 0,
+      "neverShown": 0,
+      "detail": [
+        {
+          "file": "hero-regional-road.avif",
+          "delay": 341
+        },
+        {
+          "file": "v2/SVC-01-3x2-800w.avif",
+          "delay": 159
+        },
+        {
+          "file": "v2/SVC-02-3x2-800w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/SVC-03-3x2-800w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/SVC-04-3x2-800w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/SVC-05-3x2-800w.avif",
+          "delay": 0
+        },
+        {
+          "file": "v2/SVC-06-3x2-800w.avif",
+          "delay": 0
+        },
+        {
+          "file": "regional-road-v1-first-1600w.avif",
+          "delay": 167
+        }
+      ]
+    }
+  }
+}

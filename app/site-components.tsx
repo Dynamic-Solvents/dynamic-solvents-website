@@ -1,6 +1,6 @@
 "use client";
 
-import Image, { HERO_SIZES, Picture, type PictureAsset } from "./site-image";
+import { HERO_SIZES, Picture, type PictureAsset } from "./site-image";
 import { Hero } from "./ds/marketing/Hero";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -69,7 +69,9 @@ export function SiteHeader({ overlayForHomeHero = false }: { overlayForHomeHero?
     }}>
       <div className="header-inner">
         <Link href="/" className="brand" aria-label="Dynamic Solvents home">
-          <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" loading="eager" />
+          {/* Plain img: a 14 KB WebP, and no next/image script just for the logo. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/dynamic-solvents-logo.webp" width={424} height={299} alt="Dynamic Solvents" decoding="async" />
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {nav.map(([label, href]) => (
@@ -102,7 +104,8 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-main shell">
         <div className="footer-brand">
-          <Image src="/dynamic-solvents-logo.png" width={424} height={299} alt="Dynamic Solvents" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/dynamic-solvents-logo.webp" width={424} height={299} alt="Dynamic Solvents" loading="lazy" decoding="async" />
           <p>Reliable containerised, bulk and reefer logistics across Southern Africa.</p>
           <span>Freight planning with care.</span>
         </div>
@@ -158,13 +161,13 @@ export function SiteFooter() {
   </>);
 }
 
-export function PageHero({ eyebrow, title, body, action = true, asset, mobile }: {
-  eyebrow: string; title: string; body: string; action?: boolean; asset?: PictureAsset; mobile?: PictureAsset;
+export function PageHero({ eyebrow, title, body, action = true, asset, mobile, mobileSizes }: {
+  eyebrow: string; title: string; body: string; action?: boolean; asset?: PictureAsset; mobile?: PictureAsset; mobileSizes?: string;
 }) {
   const titleId = useId();
   const lastSpace = title.lastIndexOf(" ");
   const step = (s: number) => ({ "--s": s } as CSSProperties);
-  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero sizes={HERO_SIZES} /> : undefined}>
+  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero sizes={HERO_SIZES} mobileSizes={mobileSizes} /> : undefined}>
     <div className="ip-hero-body">
       <p className="eyebrow mx-seq" style={step(0)}>{eyebrow}</p>
       <h1 id={titleId} className="mx-seq" style={step(1)}>{lastSpace > 0 ? <>{title.slice(0, lastSpace + 1)}<em>{title.slice(lastSpace + 1)}</em></> : title}</h1>

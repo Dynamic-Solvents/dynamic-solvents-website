@@ -386,6 +386,8 @@ h1,h2,h3{font-family:"Archivo",Arial,sans-serif}
 .tideline .site-footer :focus-visible,.tideline .td-photo-band :focus-visible{outline-color:var(--ds-white);box-shadow:0 0 0 3px var(--ds-navy)}
 
 .td-picture{display:block;width:100%;height:100%;min-width:0}
+.td-picture[data-preview]{background:var(--preview) center/cover no-repeat}
+@media(max-width:600px){.td-picture[data-preview]{background-image:var(--preview-mobile,var(--preview))}}
 .td-picture img{display:block;width:100%;height:100%;object-fit:cover}
 .td-hero{width:var(--td-width);margin:0 auto var(--td-gap);display:grid;grid-template-columns:1fr;gap:var(--td-gap);min-width:0}
 .td-hero[data-illustrated="true"]{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
