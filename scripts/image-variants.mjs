@@ -11,7 +11,9 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const WIDTHS = [480, 800, 1200, 1600];
+const WIDTHS = [480, 640, 800, 1200, 1600];
+// Widths per photo, when a photo needs a different ladder from WIDTHS.
+const LADDER = { "/media/hero-regional-road-phone": [640] };
 
 // Home and Services photos (served paths, without extension).
 const ASSETS = [
@@ -21,16 +23,44 @@ const ASSETS = [
   ...["01", "02", "03", "04", "05", "06"].map(n => `/media/v2/SVC-${n}-3x2`),
   ...["05-4x5", "06-3x2", "07-4x5", "08-3x2", "09-4x5", "10-3x2", "11-4x5", "12-3x2"].map(n => `/media/v2/HOME-${n}`),
   "/media/road-freight-start", "/media/human-handover", "/media/compliance",
-  "/media/cape-town", "/media/hero-regional-road", "/media/regional-road-v1-first",
+  "/media/cape-town", "/media/hero-regional-road", "/media/hero-regional-road-phone", "/media/regional-road-v1-first",
 ];
 
+// Phone crops cut from an approved photo. They keep exactly the area a phone already shows:
+// the hero slot is 560px tall and at most 600px wide (aspect <= 1.08), and the photo is
+// centred horizontally, so a full-height centre crop at 1.08:1 changes nothing on screen.
+const CROPS = [
+  { from: "/media/hero-regional-road", to: "/media/hero-regional-road-phone", aspect: 1.08 },
+];
+for (const { from, to, aspect } of CROPS) {
+  const source = path.join(root, "public", `${from}.webp`);
+  const { width, height } = await sharp(source).metadata();
+  const cropWidth = Math.round(height * aspect);
+  const region = { left: Math.round((width - cropWidth) / 2), top: 0, width: cropWidth, height };
+  const base = path.join(root, "public", to);
+  // Same encoder settings as the original delivery exports.
+  await sharp(source).extract(region).avif({ quality: 55, effort: 4 }).toFile(`${base}.avif`);
+  await sharp(source).extract(region).webp({ quality: 82 }).toFile(`${base}.webp`);
+  console.log(`${to}: ${cropWidth}x${height} from ${from}`);
+}
+
+// `node scripts/image-variants.mjs <path>...` regenerates only those photos' variants.
+const only = process.argv.slice(2);
+const previous = only.length
+  ? Object.fromEntries([...(await fs.readFile(path.join(root, "app/image-variants.ts"), "utf8")).matchAll(/"([^"]+)": \[([^\]]*)\]/g)]
+      .map(([, key, list]) => [key, list ? list.split(",").map(Number) : []]))
+  : {};
 const manifest = {};
 let written = 0;
 for (const asset of ASSETS) {
+  if (only.length && !only.includes(asset)) {
+    manifest[asset] = previous[asset] ?? [];
+    continue;
+  }
   // The WebP original is the higher-quality delivery file; derive both formats from it.
   const source = path.join(root, "public", `${asset}.webp`);
   const { width } = await sharp(source).metadata();
-  const widths = WIDTHS.filter(w => w < width * 0.9);
+  const widths = (LADDER[asset] ?? WIDTHS.filter(w => w !== 640)).filter(w => w < width * 0.9);
   for (const w of widths) {
     const base = path.join(root, "public", `${asset}-${w}w`);
     const resized = sharp(source).resize({ width: w });

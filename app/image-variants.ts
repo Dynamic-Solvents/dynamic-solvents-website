@@ -26,5 +26,6 @@ export const imageVariants: Record<string, readonly number[]> = {
   "/media/compliance": [480, 800, 1200],
   "/media/cape-town": [480, 800, 1200],
   "/media/hero-regional-road": [480, 800, 1200],
+  "/media/hero-regional-road-phone": [640],
   "/media/regional-road-v1-first": [480, 800, 1200, 1600],
 };

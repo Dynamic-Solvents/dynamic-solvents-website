@@ -158,13 +158,13 @@ export function SiteFooter() {
   </>);
 }
 
-export function PageHero({ eyebrow, title, body, action = true, asset, mobile }: {
-  eyebrow: string; title: string; body: string; action?: boolean; asset?: PictureAsset; mobile?: PictureAsset;
+export function PageHero({ eyebrow, title, body, action = true, asset, mobile, mobileSizes }: {
+  eyebrow: string; title: string; body: string; action?: boolean; asset?: PictureAsset; mobile?: PictureAsset; mobileSizes?: string;
 }) {
   const titleId = useId();
   const lastSpace = title.lastIndexOf(" ");
   const step = (s: number) => ({ "--s": s } as CSSProperties);
-  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero sizes={HERO_SIZES} /> : undefined}>
+  return <Hero labelledBy={titleId} media={asset ? <Picture asset={asset} mobile={mobile} hero sizes={HERO_SIZES} mobileSizes={mobileSizes} /> : undefined}>
     <div className="ip-hero-body">
       <p className="eyebrow mx-seq" style={step(0)}>{eyebrow}</p>
       <h1 id={titleId} className="mx-seq" style={step(1)}>{lastSpace > 0 ? <>{title.slice(0, lastSpace + 1)}<em>{title.slice(lastSpace + 1)}</em></> : title}</h1>
